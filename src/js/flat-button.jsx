@@ -28,10 +28,10 @@ var FlatButton = React.createClass({
         className={classes}
         onTouchTap={this._onTouchTap}>
 
-        <Ripple ref="ripple" className="mui-button-ripple" />
+        <Ripple ref="ripple" className="mui-flat-button-ripple" />
         <div className="mui-icon-button-focus-ripple" />
         {this.props.label}
-        
+
       </EnhancedButton>
     );
   },
