@@ -2,7 +2,6 @@
   "name": "material-ui-docs",
   "version": "0.0.1",
   "description": "Documentation site for material-ui",
-  "private": true,
   "browser": {
     "mui": "../src/index.js"
   },
