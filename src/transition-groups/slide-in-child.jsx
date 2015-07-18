@@ -69,7 +69,7 @@ let SlideInChild = React.createClass({
       width: '100%',
       top: 0,
       left: 0,
-      transition: Transitions.easeOut(),
+      transition: Transitions.easeOut(null, ['transform', 'opacity']),
     }, style);
 
     return (
