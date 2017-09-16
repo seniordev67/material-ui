@@ -28,44 +28,44 @@ class PositionedTooltips extends React.Component {
       <div className={classes.root}>
         <Grid container justify="center">
           <Grid item>
-            <Tooltip className={classes.fab} label="Add" placement="top-start">
+            <Tooltip open className={classes.fab} label="Add" placement="top-start">
               <Button>top-start</Button>
             </Tooltip>
-            <Tooltip className={classes.fab} label="Add" placement="top">
+            <Tooltip open className={classes.fab} label="Add" placement="top">
               <Button>top</Button>
             </Tooltip>
-            <Tooltip className={classes.fab} label="Add" placement="top-end">
+            <Tooltip open className={classes.fab} label="Add" placement="top-end">
               <Button>top-end</Button>
             </Tooltip>
           </Grid>
         </Grid>
         <Grid container justify="center">
           <Grid item xs={6}>
-            <Tooltip className={classes.fab} label="Add" placement="left-start">
+            <Tooltip open className={classes.fab} label="Add" placement="left-start">
               <Button>left-start</Button>
             </Tooltip>
             <br />
-            <Tooltip className={classes.fab} label="Add" placement="left">
+            <Tooltip open className={classes.fab} label="Add" placement="left">
               <Button>left</Button>
             </Tooltip>
             <br />
-            <Tooltip className={classes.fab} label="Add" placement="left-end">
+            <Tooltip open className={classes.fab} label="Add" placement="left-end">
               <Button>left-end</Button>
             </Tooltip>
           </Grid>
           <Grid item container xs={6} align="flex-end" direction="column" spacing={0}>
             <Grid item>
-              <Tooltip className={classes.fab} label="Add" placement="right-start">
+              <Tooltip open className={classes.fab} label="Add" placement="right-start">
                 <Button>right-start</Button>
               </Tooltip>
             </Grid>
             <Grid item>
-              <Tooltip className={classes.fab} label="Add" placement="right">
+              <Tooltip open className={classes.fab} label="Add" placement="right">
                 <Button>right</Button>
               </Tooltip>
             </Grid>
             <Grid item>
-              <Tooltip className={classes.fab} label="Add" placement="right-end">
+              <Tooltip open className={classes.fab} label="Add" placement="right-end">
                 <Button>right-end</Button>
               </Tooltip>
             </Grid>
@@ -73,13 +73,13 @@ class PositionedTooltips extends React.Component {
         </Grid>
         <Grid container justify="center">
           <Grid item>
-            <Tooltip className={classes.fab} label="Add" placement="bottom-start">
+            <Tooltip open className={classes.fab} label="Add" placement="bottom-start">
               <Button>bottom-start</Button>
             </Tooltip>
-            <Tooltip className={classes.fab} label="Add" placement="bottom">
+            <Tooltip open className={classes.fab} label="Add" placement="bottom">
               <Button>bottom</Button>
             </Tooltip>
-            <Tooltip className={classes.fab} label="Add" placement="bottom-end">
+            <Tooltip open className={classes.fab} label="Add" placement="bottom-end">
               <Button>bottom-end</Button>
             </Tooltip>
           </Grid>
