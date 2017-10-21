@@ -24,7 +24,7 @@ export default class DatePickerModal extends PureComponent {
   }
 
   state = {
-    open: true,
+    open: false,
     date: moment(this.props.value),
   }
 
