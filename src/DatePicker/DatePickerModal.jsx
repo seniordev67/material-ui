@@ -2,15 +2,15 @@ import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
 
-import DateTextField from '../_shared/DateTextField';
-import ModalDialog from '../_shared/ModalDialog';
+import ModalWrapper from '../wrappers/ModalWrapper';
 import DatePicker from './DatePicker';
+import DomainPropTypes from '../constants/prop-types';
 
 export default class DatePickerModal extends PureComponent {
   static propTypes = {
-    minDate: PropTypes.oneOfType([PropTypes.object, PropTypes.string, PropTypes.number]),
-    maxDate: PropTypes.oneOfType([PropTypes.object, PropTypes.string, PropTypes.number]),
-    value: PropTypes.oneOfType([PropTypes.object, PropTypes.string]),
+    value: DomainPropTypes.date,
+    minDate: DomainPropTypes.date,
+    maxDate: DomainPropTypes.date,
     format: PropTypes.string,
     onChange: PropTypes.func.isRequired,
     autoOk: PropTypes.bool,
@@ -20,44 +20,39 @@ export default class DatePickerModal extends PureComponent {
   }
 
   static defaultProps = {
-    minDate: '1900-01-01',
-    maxDate: '2100-01-01',
-    value: null,
+    value: new Date(),
     format: 'MMMM Do',
     autoOk: false,
-    disableFuture: false,
-    animateYearScrolling: false,
-    openToYearSelection: false,
+    minDate: undefined,
+    maxDate: undefined,
+    disableFuture: undefined,
+    animateYearScrolling: undefined,
+    openToYearSelection: undefined,
   }
 
   state = {
-    open: false,
     date: moment(this.props.value),
-  }
-
-  togglePicker = () => {
-    this.setState({ open: !this.state.open });
   }
 
   handleChange = (date) => {
     this.setState({ date }, () => {
       if (this.props.autoOk) {
         this.handleAccept();
+        this.togglePicker();
       }
     });
   }
 
   handleAccept = () => {
     this.props.onChange(this.state.date);
-    this.togglePicker(); // close
   }
 
   handleDismiss = () => {
-    this.setState({
-      date: moment(this.props.value),
-    });
+    this.setState({ date: moment(this.props.value) });
+  }
 
-    this.togglePicker();
+  togglePicker = () => {
+    this.wrapper.togglePicker();
   }
 
   render() {
@@ -76,30 +71,25 @@ export default class DatePickerModal extends PureComponent {
     } = this.props;
 
     return (
-      <span>
-        <DateTextField
-          value={value}
-          format={format}
-          onClick={this.togglePicker}
-          {...other}
+      <ModalWrapper
+        ref={(node) => { this.wrapper = node; }}
+        value={value}
+        format={format}
+        onAccept={this.handleAccept}
+        onDismiss={this.handleDismiss}
+        date={date}
+        {...other}
+      >
+        <DatePicker
+          date={date}
+          onChange={this.handleChange}
+          disableFuture={disableFuture}
+          animateYearScrolling={animateYearScrolling}
+          openToYearSelection={openToYearSelection}
+          minDate={minDate}
+          maxDate={maxDate}
         />
-
-        <ModalDialog
-          open={this.state.open}
-          onAccept={this.handleAccept}
-          onDismiss={this.handleDismiss}
-        >
-          <DatePicker
-            date={date}
-            onChange={this.handleChange}
-            disableFuture={disableFuture}
-            animateYearScrolling={animateYearScrolling}
-            openToYearSelection={openToYearSelection}
-            minDate={minDate}
-            maxDate={maxDate}
-          />
-        </ModalDialog>
-      </span>
+      </ModalWrapper>
     );
   }
 }
