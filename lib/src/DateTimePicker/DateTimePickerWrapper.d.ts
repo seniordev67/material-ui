@@ -1,30 +1,27 @@
 import { ComponentClass, ReactNode } from 'react';
-import { Utils } from '../utils/utils'
+import { DateTimePickerView } from '../constants/date-picker-view';
+import { DateType } from '../constants/prop-types';
+import { Utils } from '../utils/utils';
+import { RenderDay } from '../DatePicker/Calendar';
+import { ModalWrapperProps } from '../wrappers/ModalWrapper';
 
-export interface DateTimePickerWrapperProps {
-  value?: any;
-  format?: string;
-  onChange: (date: Date) => void;
-  disabled?: boolean;
+export interface DateTimePickerWrapperProps extends ModalWrapperProps {
+  minDate?: DateType;
+  maxDate?: DateType;
+  onChange: (date: object) => void;
+  disableFuture?: boolean;
   autoOk?: boolean;
-  classes?: Object;
-  autoSubmit?: Object;
-  // ToDo move to the lower level
-  disableFuture?: Object;
-  openTo?: string;
-  minDate?: any;
-  maxDate?: any;
-  showTabs?: boolean;
+  autoSubmit?: boolean;
   returnMoment?: boolean;
-  invalidLabel?: boolean;
+  showTabs?: boolean;
+  ampm?: boolean;
+  openTo?: DateTimePickerView;
   leftArrowIcon: ReactNode;
   rightArrowIcon: ReactNode;
   dateRangeIcon?: ReactNode;
   timeIcon?: ReactNode;
-  renderDay?: () => ReactNode;
-  labelFunc?: () => string;
+  renderDay?: RenderDay;
   utils?: Utils;
-  ampm: boolean;
 }
 
 declare const DateTimePickerWrapper: ComponentClass<DateTimePickerWrapperProps>;
