@@ -5,22 +5,23 @@ import Menu, { MenuItem } from 'material-ui/Menu';
 class SimpleMenu extends React.Component {
   state = {
     anchorEl: null,
-    open: false,
   };
 
   handleClick = event => {
-    this.setState({ open: true, anchorEl: event.currentTarget });
+    this.setState({ anchorEl: event.currentTarget });
   };
 
   handleClose = () => {
-    this.setState({ open: false });
+    this.setState({ anchorEl: null });
   };
 
   render() {
+    const { anchorEl } = this.state;
+
     return (
       <div>
         <Button
-          aria-owns={this.state.open ? 'simple-menu' : null}
+          aria-owns={anchorEl ? 'simple-menu' : null}
           aria-haspopup="true"
           onClick={this.handleClick}
         >
@@ -28,8 +29,8 @@ class SimpleMenu extends React.Component {
         </Button>
         <Menu
           id="simple-menu"
-          anchorEl={this.state.anchorEl}
-          open={this.state.open}
+          anchorEl={anchorEl}
+          open={Boolean(anchorEl)}
           onClose={this.handleClose}
         >
           <MenuItem onClick={this.handleClose}>Profile</MenuItem>
