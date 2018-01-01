@@ -10,8 +10,7 @@
     "react": "latest",
     "react-dom": "latest",
     "react-jss": "latest",
-    "react-scripts": "latest",
-    "recompose": "latest"
+    "react-scripts": "latest"
   },
   "scripts": {
     "start": "react-scripts start",
