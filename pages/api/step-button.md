@@ -39,5 +39,5 @@ The properties of the [&lt;ButtonBase /&gt;](/api/button-base) component are als
 
 ## Demos
 
-- [Stepper](/demos/stepper)
+- [Steppers](/demos/steppers)
 
