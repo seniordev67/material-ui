@@ -1,6 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { withStyles } from 'material-ui/styles';
 import {
   FormLabel,
   FormControl,
@@ -9,8 +7,6 @@ import {
   FormHelperText,
 } from 'material-ui/Form';
 import Checkbox from 'material-ui/Checkbox';
-
-const styles = {};
 
 class CheckboxesGroup extends React.Component {
   state = {
@@ -65,8 +61,4 @@ class CheckboxesGroup extends React.Component {
   }
 }
 
-CheckboxesGroup.propTypes = {
-  classes: PropTypes.object.isRequired,
-};
-
-export default withStyles(styles)(CheckboxesGroup);
+export default CheckboxesGroup;
