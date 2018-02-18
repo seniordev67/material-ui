@@ -14,7 +14,7 @@ import EditIcon from 'material-ui-icons/ModeEdit';
 
 const styles = theme => ({
   root: {
-    height: 400,
+    height: 380,
   },
   speedDial: {
     position: 'absolute',
@@ -34,7 +34,7 @@ const actions = [
 class OpenIconSpeedDial extends React.Component {
   state = {
     open: false,
-    hidden: true,
+    hidden: false,
   };
 
   handleVisibility = () => {
@@ -68,35 +68,30 @@ class OpenIconSpeedDial extends React.Component {
     const { classes } = this.props;
     const { hidden, open } = this.state;
 
-    /* returns an array of buttons based on the `actions` array */
-    const SpeedDialActions = actions.map(action => {
-      return (
-        <SpeedDialAction
-          icon={action.icon}
-          tooltipTitle={action.name}
-          key={action.name}
-          onClick={this.handleClick}
-        />
-      );
-    });
-
     return (
       <div className={classes.root}>
         <Button onClick={this.handleVisibility}>Speed Dial with openIcon</Button>
         <SpeedDial
-          icon={<SpeedDialIcon openIcon={<EditIcon />} />}
-          open={open}
-          hidden={hidden}
           ariaLabel="SpeedDial openIcon example"
           className={classes.speedDial}
+          hidden={hidden}
+          icon={<SpeedDialIcon openIcon={<EditIcon />} />}
+          onBlur={this.handleClose}
           onClick={this.handleClick}
+          onClose={this.handleClose}
+          onFocus={this.handleOpen}
           onMouseEnter={this.handleOpen}
           onMouseLeave={this.handleClose}
-          onFocus={this.handleOpen}
-          onBlur={this.handleClose}
-          onClose={this.handleClose}
+          open={open}
         >
-          {SpeedDialActions}
+          {actions.map(action => (
+            <SpeedDialAction
+              key={action.name}
+              icon={action.icon}
+              tooltipTitle={action.name}
+              onClick={this.handleClick}
+            />
+          ))}
         </SpeedDial>
       </div>
     );
