@@ -3,9 +3,10 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "module": "es6",
-    "noEmit": true,
-    "sourceMap": true
+    "outDir": "build",
+    "declaration": true,
+    "jsx": "react"
   },
   "include": ["src/**/*"],
-  "exclude": ["./src/__tests__/**/*"]
+  "exclude": ["./src/__tests__/**/*", "build"]
 }
