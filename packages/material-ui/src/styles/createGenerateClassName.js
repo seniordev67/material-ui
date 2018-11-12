@@ -39,9 +39,9 @@ export default function createGenerateClassName(options = {}) {
       return `${productionPrefix}${seed}${ruleCounter}`;
     }
 
+    // Help with debuggability.
     if (styleSheet && styleSheet.options.classNamePrefix) {
-      const prefix = safePrefix(styleSheet.options.classNamePrefix);
-      return `${prefix}-${rule.key}-${seed}${ruleCounter}`;
+      return `${safePrefix(styleSheet.options.classNamePrefix)}-${rule.key}-${seed}${ruleCounter}`;
     }
 
     return `${rule.key}-${seed}${ruleCounter}`;
