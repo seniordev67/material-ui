@@ -7,8 +7,8 @@ import JssProvider from 'react-jss/lib/JssProvider';
 import getPageContext from '../src/getPageContext';
 
 class MyApp extends App {
-  constructor(props) {
-    super(props);
+  constructor() {
+    super();
     this.pageContext = getPageContext();
   }
 
