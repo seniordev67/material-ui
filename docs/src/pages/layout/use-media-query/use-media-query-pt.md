@@ -1,5 +1,5 @@
 ---
-title: Media queries in React for responsive design
+title: Consulta de mídia no React para design responsivo
 ---
 # useMediaQuery
 
@@ -7,7 +7,13 @@ title: Media queries in React for responsive design
 
 > ⚠️ `useMediaQuery` is unstable as hooks aren't stable yet, therefore it is exported with an unstable prefix. Please note that it depends on *react@next* and *react-dom@next*.
 
-Some of the key features: - ⚛️ It has an idiomatic React API. - 🚀 It's performant, it observes the document to detect when its media queries change, instead of polling the values periodically. - 📦 Less than [700 B gzipped](https://github.com/mui-org/material-ui/blob/master/.size-limit.js). - 💄 It's an alternative to react-responsive and react-media that aims for simplicity. - 🤖 It supports Server-side rendering.
+Some of the key features:
+
+- ⚛️ It has an idiomatic React API.
+- 🚀 It's performant, it observes the document to detect when its media queries change, instead of polling the values periodically.
+- 📦 Less than [700 B gzipped](https://github.com/mui-org/material-ui/blob/master/.size-limit.js).
+- 💄 It's an alternative to react-responsive and react-media that aims for simplicity.
+- 🤖 It supports Server-side rendering.
 
 ## Simple media query
 
