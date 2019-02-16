@@ -1,7 +1,4 @@
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/anchor-has-content */
-
 import React from 'react';
 import PropTypes from 'prop-types';
 import clsx from 'clsx';
@@ -9,30 +6,44 @@ import { withRouter } from 'next/router';
 import NextLink from 'next/link';
 import MuiLink from '@material-ui/core/Link';
 
-function NextWrapper(props) {
-  const { className, activeClassName, onClick, router, href, prefetch, ...other } = props;
+function NextComposed(props) {
+  const { as, href, prefetch, ...other } = props;
 
   return (
-    <NextLink href={href} prefetch={prefetch}>
-      <a
-        onClick={onClick}
-        className={clsx(className, {
-          [activeClassName]: router.pathname === href && activeClassName,
-        })}
-        {...other}
-      />
+    <NextLink href={href} prefetch={prefetch} as={as}>
+      <a {...other} />
     </NextLink>
   );
 }
 
-NextWrapper.defaultProps = {
-  activeClassName: 'active',
+NextComposed.propTypes = {
+  as: PropTypes.string,
+  href: PropTypes.string,
+  prefetch: PropTypes.bool,
 };
 
-NextWrapper.propTypes = {
+// A styled version of the Next.js Link component:
+// https://nextjs.org/docs/#with-link
+function Link(props) {
+  const { activeClassName, router, className: classNameProps, naked, ...other } = props;
+
+  const className = clsx(classNameProps, {
+    [activeClassName]: router.pathname === props.href && activeClassName,
+  });
+
+  if (naked) {
+    return <NextComposed className={className} {...other} />;
+  }
+
+  return <MuiLink component={NextComposed} className={className} {...other} />;
+}
+
+Link.propTypes = {
   activeClassName: PropTypes.string,
+  as: PropTypes.string,
   className: PropTypes.string,
   href: PropTypes.string,
+  naked: PropTypes.bool,
   onClick: PropTypes.func,
   prefetch: PropTypes.bool,
   router: PropTypes.shape({
@@ -40,25 +51,8 @@ NextWrapper.propTypes = {
   }).isRequired,
 };
 
-function Link(props) {
-  const { naked, ...other } = props;
-
-  const ToRender = {
-    component: NextWrapper,
-    ...other,
-  };
-
-  if (naked) {
-    const { component: Component, ...rest } = ToRender;
-
-    return <Component {...rest} />;
-  }
-
-  return <MuiLink {...ToRender} />;
-}
-
-Link.propTypes = {
-  naked: PropTypes.bool,
+Link.defaultProps = {
+  activeClassName: 'active',
 };
 
 export default withRouter(Link);
