@@ -1,218 +1,104 @@
-import * as PropTypes from 'prop-types';
 import * as React from 'react';
+import { DateValidationProps, getError, pick12hOr24hFormat } from '../_helpers/text-field-helper';
+import { toShowDateTimePickerTabs } from '../_helpers/utils';
+import { BasePickerProps } from '../_shared/BasePicker';
+import { usePickerState } from '../_shared/hooks/usePickerState';
+import { useUtils } from '../_shared/hooks/useUtils';
+import { PureDateInput, PureDateInputProps } from '../_shared/PureDateInput';
+import { ExtendWrapper2, Wrapper } from '../wrappers/Wrapper';
+import DateTimePickerRoot, { BaseDateTimePickerProps } from './DateTimePickerRoot';
 
-import { convertToMeridiem } from '../_helpers/time-utils';
-import Calendar from '../DatePicker/components/Calendar';
-import YearSelection from '../DatePicker/components/YearSelection';
-import TimePickerView from '../TimePicker/components/TimePickerView';
-import DatetimePickerHeader, { MeridiemMode } from './components/DateTimePickerHeader';
-import DateTimePickerTabs from './components/DateTimePickerTabs';
-import View from './components/DateTimePickerView';
+export type DateTimePickerProps = BasePickerProps &
+  DateValidationProps &
+  BaseDateTimePickerProps &
+  ExtendWrapper2<PureDateInputProps>;
 
-import { Omit } from '@material-ui/core';
-import { withUtils, WithUtilsProps } from '../_shared/WithUtils';
-import DateTimePickerView, { DateTimePickerViewType } from '../constants/DateTimePickerView';
-import { BaseDatePickerProps } from '../DatePicker/DatePickerRoot';
-import { MaterialUiPickersDate } from '../typings/date';
+export const DatePicker: React.FC<DateTimePickerProps> = props => {
+  const {
+    allowKeyboardControl,
+    ampm,
+    animateYearScrolling,
+    autoOk,
+    autoSubmit,
+    dateRangeIcon,
+    disableFuture,
+    disablePast,
+    format,
+    forwardedRef,
+    initialFocusedDate,
+    invalidDateMessage,
+    labelFunc,
+    leftArrowIcon,
+    maxDate,
+    maxDateMessage,
+    minDate,
+    minDateMessage,
+    minutesStep,
+    onAccept,
+    onChange,
+    onMonthChange,
+    onYearChange,
+    openTo,
+    renderDay,
+    rightArrowIcon,
+    shouldDisableDate,
+    showTabs,
+    timeIcon,
+    value,
+    variant,
+    ...other
+  } = props;
 
-export interface BaseDateTimePickerProps
-  extends Omit<BaseDatePickerProps, 'openTo' | 'openToYearSelection' | 'views'> {
-  /** Auto move between date, hours and minutes */
-  autoSubmit?: boolean;
-  /** Show or hide date/time tabs (hidden automatically on small screens) */
-  showTabs?: boolean;
-  /** Control 12h or 24h view mode for clock */
-  ampm?: boolean;
-  /** Step over minutes */
-  minutesStep?: number;
-  /** Initial view to show when datetime picker is open */
-  openTo?: 'year' | 'date' | 'hours' | 'minutes';
-  /** Date tab icon */
-  dateRangeIcon?: React.ReactNode;
-  /** Time tab icon */
-  timeIcon?: React.ReactNode;
-  /** Container component for date time picker views */
-  ViewContainerComponent?: string | React.ComponentType<any>;
-}
+  const utils = useUtils();
+  const toShowTabs = toShowDateTimePickerTabs(showTabs);
+  const { pickerProps, inputProps, wrapperProps } = usePickerState(props, {
+    getValidationError: () => getError(value, utils, props),
+    getDefaultFormat: () =>
+      pick12hOr24hFormat(format, ampm, {
+        '12h': utils.dateTime12hFormat,
+        '24h': utils.dateTime24hFormat,
+      }),
+  });
 
-export interface DateTimePickerProps extends BaseDateTimePickerProps, WithUtilsProps {
-  date: MaterialUiPickersDate;
-  onChange: (date: MaterialUiPickersDate, isFinished: boolean, view?: DateTimePickerView) => void;
-}
+  return (
+    <Wrapper
+      variant={variant}
+      InputComponent={PureDateInput}
+      DateInputProps={inputProps}
+      {...wrapperProps}
+      {...other}
+    >
+      <DateTimePickerRoot
+        {...pickerProps}
+        allowKeyboardControl={allowKeyboardControl}
+        ampm={ampm}
+        minutesStep={minutesStep}
+        animateYearScrolling={animateYearScrolling}
+        autoSubmit={autoSubmit}
+        dateRangeIcon={dateRangeIcon}
+        disableFuture={disableFuture}
+        disablePast={disablePast}
+        leftArrowIcon={leftArrowIcon}
+        maxDate={maxDate}
+        minDate={minDate}
+        onMonthChange={onMonthChange}
+        onYearChange={onYearChange}
+        openTo={openTo}
+        renderDay={renderDay}
+        rightArrowIcon={rightArrowIcon}
+        shouldDisableDate={shouldDisableDate}
+        showTabs={toShowTabs}
+        timeIcon={timeIcon}
+      />
+    </Wrapper>
+  );
+};
 
-interface DateTimePickerState {
-  openView: DateTimePickerViewType;
-  meridiemMode: MeridiemMode;
-}
+DatePicker.defaultProps = {
+  ampm: true,
+  showTabs: true,
+};
 
-export class DateTimePicker extends React.Component<DateTimePickerProps, DateTimePickerState> {
-  public static propTypes: any = {
-    autoSubmit: PropTypes.bool,
-    openTo: PropTypes.oneOf(Object.keys(DateTimePickerView).map(key => DateTimePickerView[key])),
-    showTabs: PropTypes.bool,
-    ViewContainerComponent: PropTypes.oneOfType([
-      PropTypes.string,
-      PropTypes.func,
-      PropTypes.object,
-    ]),
-    minutesStep: PropTypes.number,
-  };
-
-  public static defaultProps = {
-    autoSubmit: true,
-    showTabs: true,
-    ampm: true,
-    minutesStep: 1,
-    openTo: 'date' as DateTimePickerView,
-    ViewContainerComponent: 'div',
-  };
-
-  public state: DateTimePickerState = {
-    openView: this.props.openTo!,
-    meridiemMode: this.props.utils.getHours(this.props.date) >= 12 ? 'pm' : 'am',
-  };
-
-  public onChange = (
-    time: MaterialUiPickersDate,
-    isFinish = true,
-    nextView: DateTimePickerView
-  ) => {
-    this.handleChange(time);
-
-    if (isFinish && this.props.autoSubmit) {
-      this.handleViewChange(nextView);
-    }
-  };
-
-  public setMeridiemMode = (mode: MeridiemMode) => () => {
-    this.setState({ meridiemMode: mode }, () => this.handleChange(this.props.date, false));
-  };
-
-  public handleViewChange = (view: DateTimePickerView) => {
-    this.setState({ openView: view });
-  };
-
-  public handleChange = (time: MaterialUiPickersDate, isFinish = false) => {
-    const withMeridiem = convertToMeridiem(
-      time,
-      this.state.meridiemMode,
-      Boolean(this.props.ampm),
-      this.props.utils
-    );
-
-    this.props.onChange(withMeridiem, isFinish);
-  };
-
-  public handleYearChange = (date: MaterialUiPickersDate) => {
-    this.onChange(date, true, DateTimePickerView.DATE);
-  };
-
-  public handleDayChange = (date: MaterialUiPickersDate, isFinish?: boolean) => {
-    this.onChange(date, isFinish, DateTimePickerView.HOUR);
-  };
-
-  public handleHourChange = (time: MaterialUiPickersDate, isFinish?: boolean) => {
-    this.onChange(time, isFinish, DateTimePickerView.MINUTES);
-  };
-
-  public render() {
-    const { openView, meridiemMode } = this.state;
-    const {
-      date,
-      minDate,
-      maxDate,
-      showTabs,
-      disablePast,
-      disableFuture,
-      leftArrowIcon,
-      rightArrowIcon,
-      dateRangeIcon,
-      timeIcon,
-      renderDay,
-      ampm,
-      minutesStep,
-      shouldDisableDate,
-      animateYearScrolling,
-      allowKeyboardControl,
-      ViewContainerComponent,
-      onMonthChange,
-      onYearChange,
-    } = this.props;
-
-    const Container = ViewContainerComponent!;
-    const ViewContainerComponentProps =
-      typeof ViewContainerComponent === 'string' ? {} : { openView, onChange: this.onChange };
-
-    return (
-      <React.Fragment>
-        <DatetimePickerHeader
-          date={date}
-          openView={openView}
-          meridiemMode={meridiemMode}
-          setMeridiemMode={this.setMeridiemMode}
-          onOpenViewChange={this.handleViewChange}
-          ampm={ampm}
-        />
-
-        {showTabs && (
-          <DateTimePickerTabs
-            view={openView}
-            onChange={this.handleViewChange}
-            dateRangeIcon={dateRangeIcon}
-            timeIcon={timeIcon}
-          />
-        )}
-
-        <Container {...ViewContainerComponentProps}>
-          <View selected={openView === DateTimePickerView.YEAR}>
-            <YearSelection
-              date={date}
-              minDate={minDate}
-              maxDate={maxDate}
-              onYearChange={onYearChange}
-              onChange={this.handleYearChange}
-              disablePast={disablePast}
-              disableFuture={disableFuture}
-              animateYearScrolling={animateYearScrolling}
-            />
-          </View>
-
-          <View selected={openView === DateTimePickerView.DATE}>
-            <Calendar
-              allowKeyboardControl={allowKeyboardControl}
-              date={date}
-              minDate={minDate!}
-              maxDate={maxDate!}
-              onChange={this.handleDayChange}
-              disablePast={disablePast}
-              disableFuture={disableFuture}
-              leftArrowIcon={leftArrowIcon}
-              rightArrowIcon={rightArrowIcon}
-              renderDay={renderDay}
-              shouldDisableDate={shouldDisableDate}
-              onMonthChange={onMonthChange}
-            />
-          </View>
-
-          <View
-            selected={
-              openView === DateTimePickerView.HOUR || openView === DateTimePickerView.MINUTES
-            }
-          >
-            <TimePickerView
-              date={date}
-              type={openView as any} // here type is actually the same but 2 enums not equal
-              onHourChange={this.handleHourChange}
-              onMinutesChange={this.handleChange}
-              onSecondsChange={this.handleChange}
-              ampm={ampm}
-              minutesStep={minutesStep}
-            />
-          </View>
-        </Container>
-      </React.Fragment>
-    );
-  }
-}
-
-export default withUtils()(DateTimePicker);
+export default React.forwardRef((props: DateTimePickerProps, ref) => (
+  <DatePicker {...props} forwardedRef={ref} />
+));
