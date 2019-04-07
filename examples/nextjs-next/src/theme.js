@@ -1,20 +1,20 @@
 import { createMuiTheme } from '@material-ui/core/styles';
-import purple from '@material-ui/core/colors/purple';
-import green from '@material-ui/core/colors/green';
+import red from '@material-ui/core/colors/red';
 
-// A theme with custom primary and secondary color.
-// It's optional.
+// Create a theme instance.
 const theme = createMuiTheme({
   palette: {
     primary: {
-      light: purple[300],
-      main: purple[500],
-      dark: purple[700],
+      main: '#556cd6',
     },
     secondary: {
-      light: green[300],
-      main: green[500],
-      dark: green[700],
+      main: '#19857b',
+    },
+    error: {
+      main: red.A400,
+    },
+    background: {
+      default: '#fff',
     },
   },
 });
