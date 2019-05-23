@@ -30,7 +30,7 @@ export default function ProTip() {
     <Typography className={classes.root} color="textSecondary">
       <LightBulbIcon className={classes.lightBulb} />
       Pro tip: See more{' '}
-      <Link href="https://next.material-ui.com/getting-started/page-layout-examples/">
+      <Link href="https://material-ui.com/getting-started/page-layout-examples/">
         page layout examples
       </Link>{' '}
       on the Material-UI documentation.
