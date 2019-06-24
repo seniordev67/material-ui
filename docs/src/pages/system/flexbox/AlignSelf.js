@@ -1,7 +1,7 @@
 import React from 'react';
 import Box from '@material-ui/core/Box';
 
-function AlignSelf() {
+export default function AlignSelf() {
   return (
     <div style={{ width: '100%' }}>
       <Box
@@ -25,5 +25,3 @@ function AlignSelf() {
     </div>
   );
 }
-
-export default AlignSelf;

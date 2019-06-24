@@ -7,7 +7,7 @@ const theme = createMuiTheme({
   direction: 'rtl', // Both here and <body dir="rtl">
 });
 
-function Direction() {
+export default function Direction() {
   return (
     <ThemeProvider theme={theme}>
       <div dir="rtl">
@@ -17,5 +17,3 @@ function Direction() {
     </ThemeProvider>
   );
 }
-
-export default Direction;

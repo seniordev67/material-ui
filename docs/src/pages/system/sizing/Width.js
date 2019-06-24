@@ -1,7 +1,7 @@
 import React from 'react';
 import Box from '@material-ui/core/Box';
 
-function Width() {
+export default function Width() {
   return (
     <Box width="100%" bgcolor="background.paper">
       <Box width="25%" bgcolor="grey.300" p={1} my={0.5}>
@@ -22,5 +22,3 @@ function Width() {
     </Box>
   );
 }
-
-export default Width;

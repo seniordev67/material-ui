@@ -15,7 +15,7 @@ const useStyles = makeStyles({
   },
 });
 
-function GlobalCss() {
+export default function GlobalCss() {
   useStyles();
 
   return (
@@ -24,5 +24,3 @@ function GlobalCss() {
     </div>
   );
 }
-
-export default GlobalCss;

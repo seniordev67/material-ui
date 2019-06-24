@@ -1,7 +1,7 @@
 import React from 'react';
 import Box from '@material-ui/core/Box';
 
-function AlignItems() {
+export default function AlignItems() {
   return (
     <div style={{ width: '100%' }}>
       <Box
@@ -61,5 +61,3 @@ function AlignItems() {
     </div>
   );
 }
-
-export default AlignItems;

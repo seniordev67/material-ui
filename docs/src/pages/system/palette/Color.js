@@ -2,7 +2,7 @@ import React from 'react';
 import Typography from '@material-ui/core/Typography';
 import Box from '@material-ui/core/Box';
 
-function Color() {
+export default function Color() {
   return (
     <Typography component="div" variant="body1">
       <Box color="primary.main">primary.main</Box>
@@ -15,5 +15,3 @@ function Color() {
     </Typography>
   );
 }
-
-export default Color;

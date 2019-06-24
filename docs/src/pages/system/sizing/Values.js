@@ -1,7 +1,7 @@
 import React from 'react';
 import Box from '@material-ui/core/Box';
 
-function Values() {
+export default function Values() {
   return (
     <Box width="100%" bgcolor="background.paper">
       <Box width={1 / 4} bgcolor="grey.300" p={1} my={0.5}>
@@ -19,5 +19,3 @@ function Values() {
     </Box>
   );
 }
-
-export default Values;

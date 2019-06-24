@@ -1,7 +1,7 @@
 import React from 'react';
 import Box from '@material-ui/core/Box';
 
-function JustifyContent() {
+export default function JustifyContent() {
   return (
     <div style={{ width: '100%' }}>
       <Box display="flex" justifyContent="flex-start" m={1} p={1} bgcolor="background.paper">
@@ -40,5 +40,3 @@ function JustifyContent() {
     </div>
   );
 }
-
-export default JustifyContent;

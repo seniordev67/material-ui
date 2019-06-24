@@ -2,7 +2,7 @@ import React from 'react';
 import Grid from '@material-ui/core/Grid';
 import Box from '@material-ui/core/Box';
 
-function Height() {
+export default function Height() {
   return (
     <Grid container>
       <Box
@@ -44,5 +44,3 @@ function Height() {
     </Grid>
   );
 }
-
-export default Height;

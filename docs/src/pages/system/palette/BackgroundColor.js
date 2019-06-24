@@ -2,7 +2,7 @@ import React from 'react';
 import Typography from '@material-ui/core/Typography';
 import Box from '@material-ui/core/Box';
 
-function Background() {
+export default function Background() {
   return (
     <Typography component="div" variant="body1">
       <Box bgcolor="primary.main" color="primary.contrastText" p={2} m={1}>
@@ -29,5 +29,3 @@ function Background() {
     </Typography>
   );
 }
-
-export default Background;

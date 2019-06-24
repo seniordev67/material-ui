@@ -12,7 +12,7 @@ const outerTheme = createMuiTheme({
   },
 });
 
-function ThemeNestingExtend() {
+export default function ThemeNestingExtend() {
   return (
     <ThemeProvider theme={outerTheme}>
       <Checkbox defaultChecked />
@@ -35,5 +35,3 @@ function ThemeNestingExtend() {
     </ThemeProvider>
   );
 }
-
-export default ThemeNestingExtend;

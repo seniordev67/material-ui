@@ -10,12 +10,10 @@ const theme = createMuiTheme({
   },
 });
 
-function FontSizeTheme() {
+export default function FontSizeTheme() {
   return (
     <ThemeProvider theme={theme}>
       <Typography>body1</Typography>
     </ThemeProvider>
   );
 }
-
-export default FontSizeTheme;

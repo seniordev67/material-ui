@@ -2,7 +2,7 @@ import React from 'react';
 import Typography from '@material-ui/core/Typography';
 import Box from '@material-ui/core/Box';
 
-function ZIndex() {
+export default function ZIndex() {
   return (
     <Typography
       component="div"
@@ -34,5 +34,3 @@ function ZIndex() {
     </Typography>
   );
 }
-
-export default ZIndex;

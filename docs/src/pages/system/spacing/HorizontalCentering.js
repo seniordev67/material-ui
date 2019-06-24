@@ -1,7 +1,7 @@
 import React from 'react';
 import Box from '@material-ui/core/Box';
 
-function HorizontalCentering() {
+export default function HorizontalCentering() {
   return (
     <div>
       <Box mx="auto" bgcolor="background.paper" p={1}>
@@ -10,5 +10,3 @@ function HorizontalCentering() {
     </div>
   );
 }
-
-export default HorizontalCentering;

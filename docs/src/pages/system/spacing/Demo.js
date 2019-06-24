@@ -1,7 +1,7 @@
 import React from 'react';
 import Box from '@material-ui/core/Box';
 
-function Color() {
+export default function Color() {
   return (
     <div>
       <Box p={1} bgcolor="background.paper">
@@ -16,5 +16,3 @@ function Color() {
     </div>
   );
 }
-
-export default Color;

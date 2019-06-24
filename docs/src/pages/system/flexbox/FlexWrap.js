@@ -1,7 +1,7 @@
 import React from 'react';
 import Box from '@material-ui/core/Box';
 
-function FlexWrap() {
+export default function FlexWrap() {
   return (
     <div style={{ width: '100%' }}>
       <Box
@@ -55,5 +55,3 @@ function FlexWrap() {
     </div>
   );
 }
-
-export default FlexWrap;

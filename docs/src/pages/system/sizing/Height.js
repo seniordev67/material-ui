@@ -1,7 +1,7 @@
 import React from 'react';
 import Box from '@material-ui/core/Box';
 
-function Height() {
+export default function Height() {
   return (
     <Box height={100} width="100%" bgcolor="background.paper">
       <Box height="25%" bgcolor="grey.300" mx={0.5} width={120} display="inline-block">
@@ -19,5 +19,3 @@ function Height() {
     </Box>
   );
 }
-
-export default Height;

@@ -1,7 +1,7 @@
 import React from 'react';
 import Box from '@material-ui/core/Box';
 
-function FlexShrink() {
+export default function FlexShrink() {
   return (
     <div style={{ width: '100%' }}>
       <Box display="flex" p={1} bgcolor="background.paper">
@@ -18,5 +18,3 @@ function FlexShrink() {
     </div>
   );
 }
-
-export default FlexShrink;
