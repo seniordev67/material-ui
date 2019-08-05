@@ -1,36 +1,21 @@
 import React from 'react';
-import Grid from '@material-ui/core/Grid';
 import Box from '@material-ui/core/Box';
 
-const inner = (
-  <Box
-    bgcolor="background.paper"
-    m={1}
-    borderColor="text.primary"
-    style={{ width: '5rem', height: '5rem' }}
-  />
-);
+const defaultProps = {
+  bgcolor: 'background.paper',
+  m: 1,
+  style: { width: '5rem', height: '5rem' },
+  borderColor: 'text.primary',
+};
 
-function BorderAdditive() {
+export default function BorderAdditive() {
   return (
-    <Grid container justify="center">
-      <Box border={1} clone>
-        {inner}
-      </Box>
-      <Box borderTop={1} clone>
-        {inner}
-      </Box>
-      <Box borderRight={1} clone>
-        {inner}
-      </Box>
-      <Box borderBottom={1} clone>
-        {inner}
-      </Box>
-      <Box borderLeft={1} clone>
-        {inner}
-      </Box>
-    </Grid>
+    <Box display="flex" justifyContent="center">
+      <Box border={1} {...defaultProps} />
+      <Box borderTop={1} {...defaultProps} />
+      <Box borderRight={1} {...defaultProps} />
+      <Box borderBottom={1} {...defaultProps} />
+      <Box borderLeft={1} {...defaultProps} />
+    </Box>
   );
 }
-
-export default BorderAdditive;
