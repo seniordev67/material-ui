@@ -6,15 +6,16 @@ import { createMuiTheme, darken, fade } from '@material-ui/core/styles';
 const defaultTheme = createMuiTheme();
 
 const StyledButton = styled.button`
+  ${({ theme }) => `
   padding: 8px 12px;
   border: 1px solid;
   cursor: pointer;
   outline: none;
-  border-radius: ${props => props.theme.shape.borderRadius}px;
-  color: ${props => props.theme.palette.primary.contrastText};
-  background-color: ${props => props.theme.palette.primary.main};
-  border-color: ${props => props.theme.palette.primary.main};
-  transition: ${props => props.theme.transitions.create(['background-color', 'box-shadow'])};
+  border-radius: ${theme.shape.borderRadius}px;
+  color: ${theme.palette.primary.contrastText};
+  background-color: ${theme.palette.primary.main};
+  border-color: ${theme.palette.primary.main};
+  transition: ${theme.transitions.create(['background-color', 'box-shadow'])};
   font-family: ${[
     '-apple-system',
     'BlinkMacSystemFont',
@@ -28,23 +29,24 @@ const StyledButton = styled.button`
     '"Segoe UI Symbol"',
   ].join(',')};
   &:hover {
-    background-color: ${props => darken(props.theme.palette.primary.main, 0.1)};
-    border-color: ${props => darken(props.theme.palette.primary.main, 0.2)};
+    background-color: ${darken(theme.palette.primary.main, 0.1)};
+    border-color: ${darken(theme.palette.primary.main, 0.2)};
   }
   &:active {
-    background-color: ${props => darken(props.theme.palette.primary.main, 0.2)};
-    border-color: ${props => darken(props.theme.palette.primary.main, 0.3)};
+    background-color: ${darken(theme.palette.primary.main, 0.2)};
+    border-color: ${darken(theme.palette.primary.main, 0.3)};
   }
   &:focus {
-    box-shadow: 0 0 0 0.2rem ${props => fade(props.theme.palette.primary.main, 0.5)};
+    box-shadow: 0 0 0 0.2rem ${fade(theme.palette.primary.main, 0.5)};
   }
   font-size: 18px;
-  ${props => props.theme.breakpoints.up('md')} {
+  ${theme.breakpoints.up('md')} {
     font-size: 16px;
   }
+  `}
 `;
 
-function StyledComponentsTheme() {
+export default function StyledComponentsTheme() {
   return (
     <NoSsr>
       <ThemeProvider theme={defaultTheme}>
@@ -53,5 +55,3 @@ function StyledComponentsTheme() {
     </NoSsr>
   );
 }
-
-export default StyledComponentsTheme;
