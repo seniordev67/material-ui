@@ -21,7 +21,7 @@ function SecondsTimePicker() {
         openTo="minutes"
         views={['minutes', 'seconds']}
         format="mm:ss"
-        label="Minutes and seconds"
+        a
         value={selectedDate}
         onChange={date => handleDateChange(date)}
       />
