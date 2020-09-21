@@ -114,6 +114,7 @@ const tiers = [
     buttonVariant: 'outlined',
   },
 ];
+
 const footers = [
   {
     title: 'Company',

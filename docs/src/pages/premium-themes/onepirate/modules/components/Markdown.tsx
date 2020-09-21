@@ -6,7 +6,7 @@ import {
   withStyles,
   WithStyles,
 } from '@material-ui/core/styles';
-import Typography, { TypographyProps } from '@material-ui/core/Typography';
+import Typography from '@material-ui/core/Typography';
 import Link from '@material-ui/core/Link';
 
 const styles = (theme: Theme) =>
@@ -19,31 +19,31 @@ const styles = (theme: Theme) =>
 const options = {
   overrides: {
     h1: {
-      component: (props: TypographyProps) => (
-        <Typography gutterBottom variant="h4" {...props} />
-      ),
+      component: Typography,
+      props: {
+        gutterBottom: true,
+        variant: 'h4',
+      },
     },
     h2: {
-      component: (props: TypographyProps) => (
-        <Typography gutterBottom variant="h6" {...props} />
-      ),
+      component: Typography,
+      props: { gutterBottom: true, variant: 'h6' },
     },
     h3: {
-      component: (props: TypographyProps) => (
-        <Typography gutterBottom variant="subtitle1" {...props} />
-      ),
+      component: Typography,
+      props: { gutterBottom: true, variant: 'subtitle1' },
     },
     h4: {
-      component: (props: TypographyProps) => {
-        return (
-          <Typography gutterBottom variant="caption" paragraph {...props} />
-        );
+      component: Typography,
+      props: {
+        gutterBottom: true,
+        variant: 'caption',
+        paragraph: true,
       },
     },
     p: {
-      component: (props: TypographyProps) => (
-        <Typography paragraph {...props} />
-      ),
+      component: Typography,
+      props: { paragraph: true },
     },
     a: { component: Link },
     li: {
@@ -59,8 +59,6 @@ const options = {
   },
 };
 
-function Markdown(props: any) {
+export default function Markdown(props: any) {
   return <ReactMarkdown options={options} {...props} />;
 }
-
-export default Markdown;
