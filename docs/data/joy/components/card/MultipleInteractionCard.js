@@ -27,7 +27,8 @@ export default function MultipleInteractionCard() {
               zIndex: 2,
               borderRadius: '50%',
               right: '1rem',
-              bottom: 'calc(-1/2 * var(--IconButton-size))',
+              bottom: 0,
+              transform: 'translateY(50%)',
             }}
           >
             <Favorite />
