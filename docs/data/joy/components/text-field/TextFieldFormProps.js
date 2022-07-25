@@ -6,7 +6,7 @@ export default function TextFieldFormProps() {
   return (
     <Box
       sx={{
-        py: 4,
+        py: 2,
         display: 'flex',
         flexDirection: 'column',
         gap: 2,
@@ -14,11 +14,11 @@ export default function TextFieldFormProps() {
         flexWrap: 'wrap',
       }}
     >
-      <TextField label="Label" placeholder="Type in here..." required />
-      <TextField label="Label" placeholder="Type in here..." disabled />
+      <TextField label="Label" placeholder="Type in here…" required />
+      <TextField label="Label" placeholder="Type in here…" disabled />
       <TextField
         label="Label"
-        placeholder="Type in here..."
+        placeholder="Type in here…"
         helperText="This is a helper text"
       />
     </Box>

@@ -4,10 +4,10 @@ import TextField from '@mui/joy/TextField';
 
 export default function TextFieldValidator() {
   return (
-    <Box sx={{ p: 4 }}>
+    <Box sx={{ p: 2 }}>
       <TextField
         label="Label"
-        placeholder="Type in here..."
+        placeholder="Type in here…"
         error
         helperText="You got this wrong. Try again!"
       />
