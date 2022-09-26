@@ -6,26 +6,30 @@ import Select from '@mui/joy/Select';
 import Option from '@mui/joy/Option';
 
 export default function SelectFieldDemo() {
-  const [value, setValue] = React.useState('dog');
   return (
     <FormControl sx={{ width: 240 }}>
-      <FormLabel
-        // screen readers will announce "Favorite pet, dog selected" when the select is focused.
-        aria-label={`Favorite pet, ${value} selected.`}
-      >
+      <FormLabel id="select-field-demo-label" htmlFor="select-field-demo-button">
         Favorite pet
       </FormLabel>
       <Select
         defaultValue="dog"
-        value={value}
-        onChange={(e, newValue) => setValue(newValue)}
+        componentsProps={{
+          button: {
+            id: 'select-field-demo-button',
+            // TODO: Material UI set aria-labelledby correctly & automatically
+            // but MUI Base and Joy UI don't yet.
+            'aria-labelledby': 'select-field-demo-label select-field-demo-button',
+          },
+        }}
       >
         <Option value="dog">Dog</Option>
         <Option value="cat">Cat</Option>
         <Option value="fish">Fish</Option>
         <Option value="bird">Bird</Option>
       </Select>
-      <FormHelperText>This is a helper text.</FormHelperText>
+      <FormHelperText id="select-field-demo-helper">
+        This is a helper text.
+      </FormHelperText>
     </FormControl>
   );
 }
